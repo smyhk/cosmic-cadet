@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://c8at2pmpjlie0" path="res://enemy/flying_enemy.tscn" id="7_ur00s"]
 [ext_resource type="PackedScene" uid="uid://boctr26al2lxh" path="res://collectibles/double_jump_item.tscn" id="8_4n8tn"]
 [ext_resource type="PackedScene" uid="uid://qtdj61fbdgf4" path="res://enemy/shooting_enemy.tscn" id="8_wndkh"]
+[ext_resource type="PackedScene" uid="uid://bivpyjpec848r" path="res://collectibles/health_pack_item.tscn" id="9_wkb0e"]
 
 [node name="TestLevel" type="Node2D" unique_id=598102809]
 script = ExtResource("1_x25rp")
@@ -52,6 +53,9 @@ position = Vector2(96, 152)
 
 [node name="DoubleJumpItem" parent="Collectibles" unique_id=157768234 instance=ExtResource("8_4n8tn")]
 position = Vector2(193, 180)
+
+[node name="HealthPackItem" parent="Collectibles" unique_id=1735096977 instance=ExtResource("9_wkb0e")]
+position = Vector2(169, 172)
 
 [node name="Player" parent="." unique_id=1619996825 instance=ExtResource("2_x25rp")]
 position = Vector2(130, 186)
