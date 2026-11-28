@@ -1,5 +1,7 @@
 class_name Player extends CharacterBody2D
 
+signal hp_changed(max_hp: float, hp_remain: float)
+
 @onready var hit_box: HitBox = $HitBox
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var muzzle_left: Marker2D = $MuzzleLeft
@@ -116,16 +118,16 @@ func _on_shoot_cooldown_timeout() -> void:
 		is_shooting = false
 
 
-
 func _on_hit_box_died() -> void:
 	queue_free()
 	Instancer.instance_scene_to_level(Instancer.big_explosion_effect_scene, global_position)
+	hp_changed.emit(hit_box.max_hp, hit_box.hit_points)
 
 
 func _on_hit_box_was_damaged(_amount: float) -> void:
 	hit_box.turn_invinvcible(invincibility_duration)
 	hurt_animation.play("hurt")
-	print("Player took damage!")
+	hp_changed.emit(hit_box.max_hp, hit_box.hit_points)
 
 
 func _on_hit_box_invincibility_ended() -> void:

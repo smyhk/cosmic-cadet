@@ -125,7 +125,4 @@ rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_pcj4i")
 debug_color = Color(0.73055285, 0.40647197, 0.08379809, 0.41960785)
 
-[connection signal="body_entered" from="HurtBox" to="." method="_on_hurt_box_body_entered"]
-[connection signal="damage_applied" from="HurtBox" to="." method="_on_hurt_box_damage_applied"]
-
 [editable path="HurtBox"]

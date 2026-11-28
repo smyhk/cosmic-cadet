@@ -6,6 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://cjfrtsk4vmto6" path="res://player/player.tscn" id="2_x25rp"]
 [ext_resource type="PackedScene" uid="uid://ck3x24mg031wv" path="res://enemy/walking_enemy.tscn" id="4_w7r7j"]
 [ext_resource type="PackedScene" uid="uid://dmp8ubjgucfq4" path="res://other/game_camera.tscn" id="5_o6mel"]
+[ext_resource type="PackedScene" uid="uid://c8at2pmpjlie0" path="res://enemy/flying_enemy.tscn" id="7_ur00s"]
+[ext_resource type="PackedScene" uid="uid://qtdj61fbdgf4" path="res://enemy/shooting_enemy.tscn" id="8_wndkh"]
+[ext_resource type="PackedScene" uid="uid://m6v3og1b56la" path="res://combat/fire_ball.tscn" id="9_ly3hx"]
 
 [node name="TestLevel" type="Node2D" unique_id=598102809]
 script = ExtResource("1_x25rp")
@@ -31,6 +34,22 @@ position = Vector2(312, 65)
 position = Vector2(323, 192)
 
 [node name="Player" parent="." unique_id=1619996825 instance=ExtResource("2_x25rp")]
-position = Vector2(184, 178)
+position = Vector2(130, 186)
 
 [node name="GameCamera" parent="." unique_id=1122633815 instance=ExtResource("5_o6mel")]
+
+[node name="FlyingEnemy" parent="." unique_id=1926940392 instance=ExtResource("7_ur00s")]
+position = Vector2(400, 169)
+
+[node name="EndPositionMarker" parent="FlyingEnemy" index="5" unique_id=1621703189]
+position = Vector2(2, -64)
+
+[node name="ShootingEnemy" parent="." unique_id=659630462 instance=ExtResource("8_wndkh")]
+position = Vector2(210, 190)
+
+[node name="FireBall" parent="." unique_id=552496260 instance=ExtResource("9_ly3hx")]
+position = Vector2(174, 170)
+
+[editable path="FlyingEnemy"]
+[editable path="FlyingEnemy/HitBox"]
+[editable path="FlyingEnemy/HurtBox"]
