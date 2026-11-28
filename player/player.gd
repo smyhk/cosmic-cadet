@@ -135,4 +135,10 @@ func _on_hit_box_invincibility_ended() -> void:
 
 
 func collect_item(item_name: String) -> void:
-	print("Picked up " + item_name)
+	match item_name:
+		"gun_item":
+			print("Picked up " + item_name + "!")
+		"double_jump_item":
+			print("Picked up " + item_name + "!")
+		"health_pack_item":
+			print("Picked up " + item_name + "!")
