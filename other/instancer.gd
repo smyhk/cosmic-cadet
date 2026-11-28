@@ -1,5 +1,6 @@
 extends Node
 
+var fireball_scene: PackedScene = preload("res://combat/fire_ball.tscn")
 var laser_effect_scene: PackedScene = preload("res://combat/laser.tscn")
 var dust_effect_scene: PackedScene = preload("res://fx/dust_effect.tscn")
 var explosion_effect_scene: PackedScene = preload("res://fx/explosion_effect.tscn")
