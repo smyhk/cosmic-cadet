@@ -1,6 +1,7 @@
 class_name Player extends CharacterBody2D
 
 signal hp_changed(max_hp: float, hp_remain: float)
+signal item_collected(item_name: String)
 
 @onready var hit_box: HitBox = $HitBox
 @onready var sprite_2d: Sprite2D = $Sprite2D
@@ -147,3 +148,5 @@ func collect_item(item_name: String) -> void:
 			var heal_amount: float = 10.0
 			hit_box.heal(heal_amount)
 			hp_changed.emit(hit_box.max_hp, hit_box.hit_points)
+	
+	item_collected.emit(item_name)
