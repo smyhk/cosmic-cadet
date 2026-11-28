@@ -141,4 +141,6 @@ func collect_item(item_name: String) -> void:
 		"double_jump_item":
 			print("Picked up " + item_name + "!")
 		"health_pack_item":
-			print("Picked up " + item_name + "!")
+			var heal_amount: float = 10.0
+			hit_box.heal(heal_amount)
+			hp_changed.emit(hit_box.max_hp, hit_box.hit_points)
