@@ -13,7 +13,7 @@ script = ExtResource("1_belu2")
 item_name = "health_pack_item"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1724029885]
-modulate = Color(0.07919998, 0.88, 0.26605335, 0.6509804)
+modulate = Color(0.116666794, 1, 0, 0.78431374)
 texture = ExtResource("2_ledk5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1302893834]
