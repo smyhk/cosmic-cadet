@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://dmp8ubjgucfq4" path="res://other/game_camera.tscn" id="5_o6mel"]
 [ext_resource type="PackedScene" uid="uid://esvlac0s6cin" path="res://collectibles/gun_item.tscn" id="7_ly3hx"]
 [ext_resource type="PackedScene" uid="uid://c8at2pmpjlie0" path="res://enemy/flying_enemy.tscn" id="7_ur00s"]
+[ext_resource type="PackedScene" uid="uid://boctr26al2lxh" path="res://collectibles/double_jump_item.tscn" id="8_4n8tn"]
 [ext_resource type="PackedScene" uid="uid://qtdj61fbdgf4" path="res://enemy/shooting_enemy.tscn" id="8_wndkh"]
 
 [node name="TestLevel" type="Node2D" unique_id=598102809]
@@ -27,29 +28,36 @@ tile_map_data = PackedByteArray("AAD6/wwAAAADAAQAAAD6/w0AAAADAAUAAAD7/wwAAAADAAQ
 tile_set = ExtResource("2_gmgay")
 metadata/_edit_lock_ = true
 
-[node name="WalkingEnemy" parent="." unique_id=2112047727 instance=ExtResource("4_w7r7j")]
+[node name="Enemies" type="Node" parent="." unique_id=1820852691]
+
+[node name="WalkingEnemy" parent="Enemies" unique_id=2112047727 instance=ExtResource("4_w7r7j")]
 position = Vector2(312, 65)
 
-[node name="WalkingEnemy2" parent="." unique_id=866914697 instance=ExtResource("4_w7r7j")]
+[node name="WalkingEnemy2" parent="Enemies" unique_id=866914697 instance=ExtResource("4_w7r7j")]
 position = Vector2(323, 192)
 
-[node name="FlyingEnemy" parent="." unique_id=1926940392 instance=ExtResource("7_ur00s")]
+[node name="FlyingEnemy" parent="Enemies" unique_id=1926940392 instance=ExtResource("7_ur00s")]
 position = Vector2(400, 169)
 
-[node name="EndPositionMarker" parent="FlyingEnemy" index="5" unique_id=1621703189]
+[node name="EndPositionMarker" parent="Enemies/FlyingEnemy" index="5" unique_id=1621703189]
 position = Vector2(2, -64)
 
-[node name="ShootingEnemy" parent="." unique_id=659630462 instance=ExtResource("8_wndkh")]
+[node name="ShootingEnemy" parent="Enemies" unique_id=659630462 instance=ExtResource("8_wndkh")]
 position = Vector2(240, 175)
 
-[node name="GunItem" parent="." unique_id=1864449334 instance=ExtResource("7_ly3hx")]
+[node name="Collectibles" type="Node" parent="." unique_id=1577164500]
+
+[node name="GunItem" parent="Collectibles" unique_id=1864449334 instance=ExtResource("7_ly3hx")]
 position = Vector2(96, 152)
+
+[node name="DoubleJumpItem" parent="Collectibles" unique_id=157768234 instance=ExtResource("8_4n8tn")]
+position = Vector2(193, 180)
 
 [node name="Player" parent="." unique_id=1619996825 instance=ExtResource("2_x25rp")]
 position = Vector2(130, 186)
 
 [node name="GameCamera" parent="." unique_id=1122633815 instance=ExtResource("5_o6mel")]
 
-[editable path="FlyingEnemy"]
-[editable path="FlyingEnemy/HitBox"]
-[editable path="FlyingEnemy/HurtBox"]
+[editable path="Enemies/FlyingEnemy"]
+[editable path="Enemies/FlyingEnemy/HitBox"]
+[editable path="Enemies/FlyingEnemy/HurtBox"]
