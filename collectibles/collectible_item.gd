@@ -2,6 +2,7 @@ extends Area2D
 
 @export var item_name: String = ""
 
+
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 

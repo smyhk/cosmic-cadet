@@ -1,7 +1,8 @@
 class_name Player extends CharacterBody2D
 
-signal hp_changed(max_hp: float, hp_remain: float)
+signal player_died
 signal item_collected(item_name: String)
+signal hp_changed(max_hp: float, hp_remain: float)
 
 @onready var hit_box: HitBox = $HitBox
 @onready var sprite_2d: Sprite2D = $Sprite2D
@@ -123,9 +124,10 @@ func _on_shoot_cooldown_timeout() -> void:
 
 
 func _on_hit_box_died() -> void:
-	queue_free()
 	Instancer.instance_scene_to_level(Instancer.big_explosion_effect_scene, global_position)
 	hp_changed.emit(hit_box.max_hp, hit_box.hit_points)
+	player_died.emit()
+	queue_free()
 
 
 func _on_hit_box_was_damaged(_amount: float) -> void:
