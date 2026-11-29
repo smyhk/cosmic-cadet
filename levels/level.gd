@@ -44,4 +44,5 @@ func _on_player_died() -> void:
 
 
 func _on_respawn_timeout() -> void:
+	await Fader.fade_in()
 	get_tree().reload_current_scene()
