@@ -75,6 +75,7 @@ shoot={
 2d_physics/layer_8="projectile_hurtbox"
 2d_physics/layer_9="collectible_item"
 2d_physics/layer_10="hazard"
+2d_physics/layer_11="door"
 
 [physics]
 
