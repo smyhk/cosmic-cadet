@@ -20,6 +20,7 @@ var projectile_speed: float = 300.0
 var invincibility_duration: float = 3.0
 var double_jump_velocity: float = -250.0
 
+var can_move: bool = true
 var can_shoot: bool = true
 var is_shooting: bool = false
 var is_facing_left: bool = false
@@ -41,7 +42,7 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 	
 	# Only jump if on a floor surface
-	if Input.is_action_just_pressed("jump"):
+	if Input.is_action_just_pressed("jump") && can_move:
 		if is_on_floor():
 			jump(jump_velocity)
 		elif is_double_jump_unlocked && can_double_jump:
@@ -51,8 +52,8 @@ func _physics_process(delta: float) -> void:
 	# Player movement
 	var direction: float = Input.get_axis("move_left", "move_right")
 	
-	# Disable movement when player is shooting
-	if is_shooting:
+	# Disable movement when player is shooting or immobilized
+	if is_shooting || !can_move:
 		direction = 0.0
 		
 	var is_moving: bool = (direction < 0.0) || (direction > 0.0)
@@ -152,3 +153,9 @@ func collect_item(item_name: String) -> void:
 			hp_changed.emit(hit_box.max_hp, hit_box.hit_points)
 	
 	item_collected.emit(item_name)
+
+
+func immobilize() -> void:
+	can_move = false
+	hit_box.turn_invinvcible(99.0)
+	
