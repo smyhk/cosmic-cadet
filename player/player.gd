@@ -114,6 +114,7 @@ func shoot() -> void:
 	can_shoot = false
 	is_shooting = Input.is_action_pressed("shoot")
 	shoot_cooldown.start()
+	AudioPlayer.play_sfx("laser_shoot")
 
 
 func _on_shoot_cooldown_timeout() -> void:
@@ -129,6 +130,7 @@ func _on_hit_box_died() -> void:
 	Instancer.instance_scene_to_level(Instancer.big_explosion_effect_scene, global_position)
 	hp_changed.emit(hit_box.max_hp, hit_box.hit_points)
 	player_died.emit()
+	AudioPlayer.play_sfx("explosion")
 	queue_free()
 
 
@@ -136,6 +138,7 @@ func _on_hit_box_was_damaged(_amount: float) -> void:
 	hit_box.turn_invinvcible(invincibility_duration)
 	hurt_animation.play("hurt")
 	hp_changed.emit(hit_box.max_hp, hit_box.hit_points)
+	AudioPlayer.play_sfx("hurt")
 
 
 func _on_hit_box_invincibility_ended() -> void:
@@ -154,6 +157,7 @@ func collect_item(item_name: String) -> void:
 			hp_changed.emit(hit_box.max_hp, hit_box.hit_points)
 	
 	item_collected.emit(item_name)
+	AudioPlayer.play_sfx("pickup")
 
 
 func immobilize() -> void:

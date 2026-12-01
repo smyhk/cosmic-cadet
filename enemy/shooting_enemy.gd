@@ -33,15 +33,17 @@ func _physics_process(delta: float) -> void:
 
 func _on_hit_box_died() -> void:
 	Instancer.instance_scene_to_level(Instancer.explosion_effect_scene, global_position)
+	AudioPlayer.play_sfx("explosion")
 	queue_free()
 
 
 func _on_hit_box_was_damaged(_amount: float) -> void:
-	pass # Replace with function body.
+	AudioPlayer.play_sfx("hurt")
 
 
 func shoot() -> void:
 	var fireball = Instancer.instance_scene_to_level(Instancer.fireball_scene, muzzle.global_position)
+	AudioPlayer.play_sfx("shock")
 	fireball.launch(fireball_dir, fireball_speed)
 
 

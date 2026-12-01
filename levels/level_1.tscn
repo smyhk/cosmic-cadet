@@ -37,7 +37,7 @@ position = Vector2(279, 192)
 next_level_scene = ExtResource("5_gwceb")
 
 [node name="Player" parent="." unique_id=1619996825 instance=ExtResource("4_l53as")]
-position = Vector2(25, 183)
+position = Vector2(25, -139)
 
 [node name="GameCamera" parent="." unique_id=1122633815 instance=ExtResource("5_3sk1a")]
 limit_left = 0

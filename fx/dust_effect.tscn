@@ -58,6 +58,7 @@ _data = {
 }
 
 [node name="DustEffect" type="Node2D" unique_id=74746284]
+z_index = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=876992978]
 libraries/ = SubResource("AnimationLibrary_rgox2")
